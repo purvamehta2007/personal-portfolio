@@ -1,0 +1,232 @@
+#projects {
+  padding: 80px 20px;
+  position: relative;
+  background: #000;
+  overflow: hidden;
+}
+
+/* Floating Glassmorphism Elements for Projects Section */
+.projects-glass-1 {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: rgba(255, 204, 0, 0.05);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 204, 0, 0.15);
+  border-radius: 50%;
+  top: 10%;
+  right: 5%;
+  animation: floatSlow 10s ease-in-out infinite;
+  z-index: 1;
+}
+
+.projects-glass-2 {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  background: rgba(255, 204, 0, 0.08);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 204, 0, 0.2);
+  border-radius: 50%;
+  bottom: 15%;
+  left: 8%;
+  animation: floatSlow 12s ease-in-out infinite reverse;
+  z-index: 1;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-30px) rotate(5deg);
+  }
+}
+
+#projects h2 {
+  text-align: center;
+  font-size: 2.8rem;
+  margin-bottom: 60px;
+  color: #ffcc00;
+  font-weight: bold;
+  position: relative;
+  z-index: 10;
+  text-shadow: 0 0 20px rgba(255, 204, 0, 0.3);
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 10;
+}
+
+.project-card {
+  background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 204, 0, 0.2);
+  box-shadow: 
+    0 8px 20px rgba(0, 0, 0, 0.4),
+    0 0 15px rgba(255, 204, 0, 0.1);
+  transition: all 0.3s ease;
+  padding: 30px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Glassmorphism overlay on card */
+.project-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, #ffcc00, transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.project-card:hover::before {
+  opacity: 1;
+}
+
+.project-card::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: radial-gradient(circle, rgba(255, 204, 0, 0.1) 0%, transparent 70%);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s ease, height 0.6s ease;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.project-card:hover::after {
+  width: 500px;
+  height: 500px;
+}
+
+.project-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 
+    0 15px 35px rgba(0, 0, 0, 0.5),
+    0 0 30px rgba(255, 204, 0, 0.3);
+  border-color: #ffcc00;
+}
+
+.project-card h3 {
+  margin-bottom: 15px;
+  font-size: 1.6rem;
+  color: #ffcc00;
+  font-weight: bold;
+  position: relative;
+  z-index: 2;
+}
+
+.project-card p {
+  font-size: 1rem;
+  margin-bottom: 20px;
+  line-height: 1.7;
+  color: #ddd;
+  position: relative;
+  z-index: 2;
+}
+
+.tech-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 2;
+}
+
+.tech-stack span {
+  background: rgba(255, 204, 0, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 204, 0, 0.3);
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  color: #ffcc00;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.tech-stack span:hover {
+  background: rgba(255, 204, 0, 0.2);
+  border-color: #ffcc00;
+  transform: scale(1.05);
+}
+
+.project-links {
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+  position: relative;
+  z-index: 2;
+}
+
+.project-card a {
+  display: inline-block;
+  padding: 10px 20px;
+  background: rgba(255, 204, 0, 0.1);
+  border: 2px solid #ffcc00;
+  border-radius: 8px;
+  color: #ffcc00;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  font-size: 0.9rem;
+}
+
+.project-card a:hover {
+  background: #ffcc00;
+  color: #000;
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(255, 204, 0, 0.5);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  #projects h2 {
+    font-size: 2.2rem;
+    margin-bottom: 40px;
+  }
+  
+  .project-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+  
+  .project-card {
+    padding: 25px;
+  }
+  
+  .projects-glass-1,
+  .projects-glass-2 {
+    opacity: 0.5;
+  }
+}
+
+@media (max-width: 480px) {
+  #projects {
+    padding: 60px 15px;
+  }
+  
+  .project-card h3 {
+    font-size: 1.4rem;
+  }
+  
+  .tech-stack span {
+    font-size: 0.75rem;
+    padding: 6px 12px;
+  }
+}

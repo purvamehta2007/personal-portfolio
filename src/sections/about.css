@@ -1,0 +1,206 @@
+.about-section {
+  background: black;
+  padding: 80px 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Floating Glassmorphism Elements */
+.about-glass-1 {
+  position: absolute;
+  width: 250px;
+  height: 250px;
+  background: rgba(255, 204, 0, 0.06);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 204, 0, 0.15);
+  border-radius: 50%;
+  top: 15%;
+  left: 10%;
+  animation: floatAbout 8s ease-in-out infinite;
+  z-index: 1;
+}
+
+.about-glass-2 {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  background: rgba(255, 204, 0, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 204, 0, 0.2);
+  border-radius: 50%;
+  bottom: 20%;
+  right: 12%;
+  animation: floatAbout 10s ease-in-out infinite reverse;
+  z-index: 1;
+}
+
+.about-glass-3 {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  background: rgba(255, 204, 0, 0.05);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 204, 0, 0.12);
+  border-radius: 50%;
+  top: 50%;
+  right: 5%;
+  animation: floatAbout 12s ease-in-out infinite;
+  z-index: 1;
+}
+
+@keyframes floatAbout {
+  0%, 100% {
+    transform: translateY(0) translateX(0) rotate(0deg);
+    opacity: 0.7;
+  }
+  33% {
+    transform: translateY(-25px) translateX(15px) rotate(5deg);
+    opacity: 0.9;
+  }
+  66% {
+    transform: translateY(-10px) translateX(-15px) rotate(-5deg);
+    opacity: 0.8;
+  }
+}
+
+.about-title {
+  font-size: 2.8rem;
+  color: #ffcc00;
+  margin-bottom: 40px;
+  font-weight: bold;
+  position: relative;
+  z-index: 10;
+  transition: all 0.3s ease;
+  text-shadow: 0 0 8px rgba(255, 204, 0, 0.3);
+}
+
+.about-title:hover {
+  text-shadow: 0 0 20px rgba(255, 204, 0, 0.7);
+  transform: scale(1.02);
+}
+
+.about-content {
+  max-width: 800px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 10;
+  background: rgba(26, 26, 26, 0.4);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 204, 0, 0.15);
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.4),
+    0 0 20px rgba(255, 204, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.about-content:hover {
+  border-color: rgba(255, 204, 0, 0.3);
+  box-shadow: 
+    0 12px 40px rgba(0, 0, 0, 0.5),
+    0 0 30px rgba(255, 204, 0, 0.2);
+  transform: translateY(-5px);
+}
+
+.about-content p {
+  color: #eaeaea;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  margin-bottom: 20px;
+  text-align: left;
+  position: relative;
+}
+
+.about-content p:last-child {
+  margin-bottom: 0;
+}
+
+.about-content span {
+  color: #ffcc00;
+  font-weight: 600;
+  text-shadow: 0 0 5px rgba(255, 204, 0, 0.3);
+  transition: all 0.2s ease;
+}
+
+.about-content span:hover {
+  text-shadow: 0 0 10px rgba(255, 204, 0, 0.6);
+}
+
+/* Skills or highlights section (optional) */
+.about-highlights {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+
+.highlight-item {
+  background: rgba(255, 204, 0, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 204, 0, 0.3);
+  padding: 15px 25px;
+  border-radius: 25px;
+  color: #ffcc00;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+}
+
+.highlight-item:hover {
+  background: rgba(255, 204, 0, 0.2);
+  border-color: #ffcc00;
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(255, 204, 0, 0.4);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .about-section {
+    padding: 60px 15px;
+  }
+  
+  .about-title {
+    font-size: 2.2rem;
+    margin-bottom: 30px;
+  }
+  
+  .about-content {
+    padding: 30px 25px;
+  }
+  
+  .about-content p {
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+  
+  .about-glass-3 {
+    display: none;
+  }
+  
+  .about-glass-1,
+  .about-glass-2 {
+    opacity: 0.5;
+  }
+}
+
+@media (max-width: 480px) {
+  .about-title {
+    font-size: 2rem;
+  }
+  
+  .about-content {
+    padding: 25px 20px;
+  }
+  
+  .highlight-item {
+    font-size: 0.85rem;
+    padding: 12px 20px;
+  }
+}

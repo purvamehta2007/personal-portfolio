@@ -1,0 +1,434 @@
+.hero-section {
+  /* CSS Variables for Polymorphism */
+  --hero-bg: #0a0a0a;
+  --primary-color: #ffcc00;
+  --secondary-color: #cc9900;
+  --tertiary-color: #997300;
+  --text-light: #ddd;
+  --img-width: 280px;
+  --img-height: 360px;
+  --border-width: 6px;
+  --gap-size: 60px;
+  --heading-size: 3rem;
+  --text-size: 1.2rem;
+  
+  min-height: 80vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(ellipse at top, #1a0033 0%, #0a0a0a 50%, #000 100%);
+  padding: 40px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Animated Galaxy Background */
+.hero-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(2px 2px at 20% 30%, #fff, transparent),
+    radial-gradient(2px 2px at 60% 70%, #ff00ff, transparent),
+    radial-gradient(1px 1px at 50% 50%, #00ffff, transparent),
+    radial-gradient(1px 1px at 80% 10%, #ffcc00, transparent),
+    radial-gradient(2px 2px at 90% 60%, #00ff88, transparent);
+  background-size: 200% 200%;
+  animation: galaxyShift 20s ease-in-out infinite;
+  opacity: 0.4;
+  z-index: 1;
+}
+
+@keyframes galaxyShift {
+  0%, 100% { background-position: 0% 0%; }
+  50% { background-position: 100% 100%; }
+}
+
+/* Cyberpunk Floating Icons */
+.cyber-icon {
+  position: absolute;
+  font-size: 2rem;
+  animation: floatCyber 8s ease-in-out infinite;
+  z-index: 5;
+  filter: drop-shadow(0 0 10px currentColor);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.cyber-icon:hover {
+  transform: scale(1.5) rotate(15deg) !important;
+  filter: drop-shadow(0 0 20px currentColor) brightness(1.5);
+}
+
+.cyber-1 {
+  top: 15%;
+  left: 10%;
+  color: #ff00ff;
+  animation-delay: 0s;
+}
+
+.cyber-2 {
+  top: 25%;
+  right: 15%;
+  color: #00ffff;
+  animation-delay: 1s;
+}
+
+.cyber-3 {
+  bottom: 20%;
+  left: 8%;
+  color: #ffcc00;
+  animation-delay: 2s;
+}
+
+.cyber-4 {
+  bottom: 35%;
+  right: 12%;
+  color: #00ff88;
+  animation-delay: 3s;
+}
+
+.cyber-5 {
+  top: 45%;
+  left: 5%;
+  color: #ff0080;
+  animation-delay: 1.5s;
+}
+
+.cyber-6 {
+  top: 55%;
+  right: 8%;
+  color: #8800ff;
+  animation-delay: 2.5s;
+}
+
+@keyframes floatCyber {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0.7;
+  }
+  25% {
+    transform: translateY(-30px) rotate(10deg);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-50px) rotate(-10deg);
+    opacity: 0.8;
+  }
+  75% {
+    transform: translateY(-30px) rotate(5deg);
+    opacity: 0.9;
+  }
+}
+
+/* Colorful Comets */
+.comet {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 10px 2px currentColor;
+  animation: cometFly 4s linear infinite;
+  z-index: 3;
+}
+
+.comet::before {
+  content: '';
+  position: absolute;
+  width: 80px;
+  height: 2px;
+  background: linear-gradient(90deg, currentColor, transparent);
+  right: 3px;
+  top: 0;
+  border-radius: 50%;
+}
+
+.comet-1 {
+  top: 10%;
+  left: -100px;
+  color: #ff00ff;
+  animation-delay: 0s;
+}
+
+.comet-2 {
+  top: 30%;
+  left: -100px;
+  color: #00ffff;
+  animation-delay: 1.5s;
+}
+
+.comet-3 {
+  top: 50%;
+  left: -100px;
+  color: #ffcc00;
+  animation-delay: 3s;
+}
+
+.comet-4 {
+  top: 70%;
+  left: -100px;
+  color: #00ff88;
+  animation-delay: 2s;
+}
+
+@keyframes cometFly {
+  0% {
+    transform: translateX(0) translateY(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(120vw) translateY(60vh);
+    opacity: 0;
+  }
+}
+
+/* Twinkling Stars */
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: #fff;
+  border-radius: 50%;
+  animation: twinkle 3s ease-in-out infinite;
+  z-index: 2;
+}
+
+.star-1 { top: 15%; left: 20%; animation-delay: 0s; }
+.star-2 { top: 25%; left: 70%; animation-delay: 0.5s; }
+.star-3 { top: 40%; left: 40%; animation-delay: 1s; }
+.star-4 { top: 60%; left: 80%; animation-delay: 1.5s; }
+.star-5 { top: 75%; left: 15%; animation-delay: 2s; }
+.star-6 { top: 35%; left: 90%; animation-delay: 0.8s; }
+.star-7 { top: 80%; left: 50%; animation-delay: 1.2s; }
+.star-8 { top: 20%; left: 50%; animation-delay: 2.5s; }
+.star-9 { top: 50%; left: 25%; animation-delay: 1.8s; }
+.star-10 { top: 65%; left: 65%; animation-delay: 0.3s; }
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.5);
+  }
+}
+
+/* Neon Grid Lines (Cyberpunk aesthetic) */
+.grid-line {
+  position: absolute;
+  background: linear-gradient(90deg, transparent, rgba(255, 0, 255, 0.3), transparent);
+  height: 1px;
+  width: 100%;
+  animation: gridMove 10s linear infinite;
+  z-index: 1;
+}
+
+.grid-line-1 { top: 20%; animation-delay: 0s; }
+.grid-line-2 { top: 50%; animation-delay: 3s; }
+.grid-line-3 { top: 80%; animation-delay: 6s; }
+
+@keyframes gridMove {
+  0% { transform: translateX(-100%); opacity: 0; }
+  50% { opacity: 0.5; }
+  100% { transform: translateX(100%); opacity: 0; }
+}
+
+.hero-content {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-size);
+  max-width: 1200px;
+  position: relative;
+  z-index: 10;
+}
+
+.hero-text h1 {
+  color: var(--primary-color);
+  font-size: var(--heading-size);
+  font-weight: bold;
+  margin-bottom: 15px;
+  text-shadow: 
+    0 0 10px rgba(255, 204, 0, 0.8),
+    0 0 20px rgba(255, 204, 0, 0.6),
+    0 0 30px rgba(255, 204, 0, 0.4);
+  animation: glowPulse 2s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    text-shadow: 
+      0 0 10px rgba(255, 204, 0, 0.8),
+      0 0 20px rgba(255, 204, 0, 0.6),
+      0 0 30px rgba(255, 204, 0, 0.4);
+  }
+  50% {
+    text-shadow: 
+      0 0 15px rgba(255, 204, 0, 1),
+      0 0 30px rgba(255, 204, 0, 0.8),
+      0 0 45px rgba(255, 204, 0, 0.6);
+  }
+}
+
+.hero-text p {
+  color: var(--text-light);
+  font-size: var(--text-size);
+  line-height: 1.6;
+  max-width: 500px;
+}
+
+/* Polymorphic Oval Photo Styling with Cyberpunk Glow */
+.hero-photo {
+  position: relative;
+  flex-shrink: 0;
+  z-index: 15;
+}
+
+.hero-photo::before {
+  content: '';
+  position: absolute;
+  width: 120%;
+  height: 120%;
+  top: -10%;
+  left: -10%;
+  background: conic-gradient(from 0deg, #ff00ff, #00ffff, #ffcc00, #00ff88, #ff00ff);
+  border-radius: 50%;
+  animation: rotateGlow 4s linear infinite;
+  opacity: 0.3;
+  z-index: -1;
+  filter: blur(20px);
+}
+
+@keyframes rotateGlow {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.hero-photo img {
+  width: var(--img-width);
+  height: var(--img-height);
+  border-radius: 50%;
+  border: var(--border-width) solid var(--primary-color);
+  object-fit: cover;
+  object-position: center;
+  position: relative;
+  
+  /* Cyberpunk 3D effect */
+  box-shadow: 
+    10px 10px 0px var(--secondary-color),
+    15px 15px 0px var(--tertiary-color),
+    20px 20px 30px rgba(0, 0, 0, 0.6),
+    0 0 40px rgba(255, 204, 0, 0.4),
+    0 0 60px rgba(255, 0, 255, 0.2);
+  
+  transition: all 0.4s ease;
+}
+
+.hero-photo img:hover {
+  transform: translate(-6px, -6px) scale(1.02);
+  box-shadow: 
+    16px 16px 0px var(--secondary-color),
+    22px 22px 0px var(--tertiary-color),
+    28px 28px 40px rgba(0, 0, 0, 0.7),
+    0 0 50px rgba(255, 204, 0, 0.8),
+    0 0 80px rgba(255, 0, 255, 0.5),
+    0 0 100px rgba(0, 255, 255, 0.3);
+  border-color: #ffd700;
+}
+
+/* Tablet */
+@media (max-width: 968px) {
+  .hero-section {
+    --img-width: 220px;
+    --img-height: 280px;
+    --gap-size: 40px;
+    --heading-size: 2.5rem;
+  }
+  
+  .cyber-icon {
+    font-size: 1.5rem;
+  }
+  
+  .cyber-5, .cyber-6 {
+    display: none;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .hero-section {
+    --img-width: 200px;
+    --img-height: 260px;
+    --border-width: 5px;
+    --gap-size: 40px;
+    --heading-size: 2.2rem;
+    --text-size: 1.1rem;
+  }
+  
+  .hero-content {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .hero-photo img {
+    box-shadow: 
+      8px 8px 0px var(--secondary-color),
+      12px 12px 0px var(--tertiary-color),
+      16px 16px 25px rgba(0, 0, 0, 0.6);
+  }
+  
+  .hero-photo img:hover {
+    transform: translate(-4px, -4px) scale(1.02);
+    box-shadow: 
+      12px 12px 0px var(--secondary-color),
+      16px 16px 0px var(--tertiary-color),
+      20px 20px 30px rgba(0, 0, 0, 0.7);
+  }
+  
+  .hero-text p {
+    max-width: 100%;
+  }
+  
+  .cyber-icon {
+    font-size: 1.2rem;
+    opacity: 0.6;
+  }
+  
+  .cyber-3, .cyber-4, .cyber-5, .cyber-6 {
+    display: none;
+  }
+  
+  .comet-3, .comet-4 {
+    display: none;
+  }
+}
+/* ================= FIXED TYPING EFFECT ================= */
+
+.typing-text {
+  display: inline-block;
+  white-space: nowrap;
+  overflow: hidden;
+  border-right: 3px solid var(--primary-color);
+  animation: typing 3s steps(14, end), blink 0.7s infinite;
+}
+
+/* This is the key fix 👇 */
+@keyframes typing {
+  from { max-width: 0 }
+  to { max-width: 14ch }
+}
+
+@keyframes blink {
+  50% { border-color: transparent }
+}
