@@ -5,7 +5,7 @@ import "../styles/projects.css";
 function Projects() {
   return (
     <section id="projects">
-      {/* Floating Glassmorphism Elements */}
+      {/* Floating Glassmorphism Elements 1*/}
       <div className="projects-glass-1"></div>
       <div className="projects-glass-2"></div>
       
